@@ -4,8 +4,7 @@ import com.vagasTI.Model.Notificacao;
 import com.vagasTI.Repository.NotificacaoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -19,21 +18,23 @@ public class NotificacaoService {
         if (notificacao.getMensagem().isBlank()) return false;
         if (notificacao.getDataEnvio().isBlank ()) return false;
 
-        notificacaoRepository.salvarNotificacao(notificacao);
+        notificacaoRepository.save(notificacao);
         return true;
     }
 
-    public boolean deletarNotificacao (int idNotificacao){
-       if (idNotificacao <=0) return false;
-       return notificacaoRepository.deletarNoti(idNotificacao);
+    public boolean deletarNotificacao(int idNotificacao) {
+        if (idNotificacao <= 0) return false;
+        if (!notificacaoRepository.existsById(idNotificacao)) return false;
+        notificacaoRepository.deleteById(idNotificacao);
+        return true;
     }
 
     public Notificacao buscarNotificacao (int idNotificacao){
-        return notificacaoRepository.buscarNotificacao(idNotificacao);
+        return notificacaoRepository.findById(idNotificacao).orElse(null);
     }
 
-    public ArrayList <Notificacao> listarNotificacao (){
-        return notificacaoRepository.listarNotificacao();
+    public List <Notificacao> listarNotificacao (){
+        return notificacaoRepository.findAll();
     }
 
 }

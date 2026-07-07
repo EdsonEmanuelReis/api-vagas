@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @RequiredArgsConstructor
 @Service
@@ -21,30 +22,33 @@ public class RecrutadorService {
         if (recrutador.getCpf ().isBlank ())return false;
         if (recrutador.getTelefone().isBlank()) return false;
         if (recrutador.getCep ().isBlank()) return false;
-        if (recrutadorRepository.buscarRecrutador (recrutador.getId ()) != null) { return false; }
+        if (recrutadorRepository.existsById (recrutador.getId ())) { return false; }
 
-        recrutadorRepository.salvarRecrutador(recrutador);
+        recrutadorRepository.save(recrutador);
         return true;
     }
 
-    public boolean deletarRecrutador (int id){
-        if (id<=0) return false;
-        return recrutadorRepository.deletarRecrutador(id);
+    public boolean deletarRecrutador (int idRecrutador){
+        if (idRecrutador<=0) return false;
+        if (!recrutadorRepository.existsById(idRecrutador)) return false;
+        recrutadorRepository.deleteById(idRecrutador);
+        return true;
     }
 
     public Recrutador buscarRecrutadorService(int idRecrutador) {
-        return recrutadorRepository.buscarRecrutador(idRecrutador);
+        return recrutadorRepository.findById(idRecrutador).orElse(null);
     }
 
 
     public boolean atualizarRecrutadorService (int idRecrutador, Recrutador atualizado){
         if (idRecrutador <= 0) return false;
-        if (recrutadorRepository.buscarRecrutador(idRecrutador) == null) return false;
-        return recrutadorRepository.atualizarRecrutador(idRecrutador, atualizado);
+        if (!recrutadorRepository.existsById(idRecrutador)) return false;
+        atualizado.setId(idRecrutador);
+        recrutadorRepository.save(atualizado);
+        return true;
     }
 
-    public ArrayList<Recrutador> listarRecrutador (){
-        return recrutadorRepository.listarRecrutador();
+    public List<Recrutador> listarRecrutador (){
+        return recrutadorRepository.findAll();
     }
-
 }
