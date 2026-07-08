@@ -18,7 +18,7 @@ public class VagasService {
         if (vaga.getId()<=0) return false;
         if (vaga.getArea().isBlank ()) return false;
         if (vaga.getTecnologia().isBlank ()) return false;
-        if (vaga.getDesc ().isBlank ()) return false;
+        if (vaga.getDescricao().isBlank()) return false;
         if (vaga.getCnpj ().isBlank ()) return false;
         if (vaga.getCepVaga().isBlank ()) return false;
         if (vaga.getQuantVagas()<=0) return false;

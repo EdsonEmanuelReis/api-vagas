@@ -18,7 +18,7 @@ public class Vaga {
     private int id;
     private String area;
     private String tecnologia ;
-    private String desc;
+    private String descricao;
     private String cnpj;
     private String cepVaga;
     private int quantVagas;
