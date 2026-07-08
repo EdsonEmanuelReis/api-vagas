@@ -2,6 +2,8 @@
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![JPA](https://img.shields.io/badge/JPA%2FHibernate-59666C?style=for-the-badge&logo=hibernate&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apache-maven&logoColor=white)
 ![Lombok](https://img.shields.io/badge/Lombok-BC4521?style=for-the-badge&logo=lombok&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow?style=for-the-badge)
@@ -12,9 +14,9 @@
 
 ## 📋 Sobre o Projeto
 
-A aplicação permite o cadastro e gerenciamento de candidatos, recrutadores e vagas de emprego, com fluxo de aprovação de vagas e sistema de notificações.
+A aplicação permite o cadastro e gerenciamento de candidatos, recrutadores e vagas de emprego, com fluxo de aprovação de vagas e sistema de notificações. Os dados são persistidos em banco de dados MySQL com JPA/Hibernate.
 
-Desenvolvido com foco em **arquitetura em camadas (MVC)**, **POO** e boas práticas de desenvolvimento com Spring Boot.
+Desenvolvido com foco em **arquitetura em camadas (MVC)**, **POO**, **JPA** e boas práticas de desenvolvimento com Spring Boot.
 
 ---
 
@@ -26,6 +28,7 @@ Desenvolvido com foco em **arquitetura em camadas (MVC)**, **POO** e boas práti
 - Fluxo de aprovação de vagas (vagas nascem como não aprovadas)
 - Busca de vagas por área e tecnologia
 - Sistema de notificações
+- Persistência real de dados com MySQL
 
 ---
 
@@ -35,10 +38,30 @@ Desenvolvido com foco em **arquitetura em camadas (MVC)**, **POO** e boas práti
 src/
 ├── Controller/   → Endpoints da API
 ├── Service/      → Regras de negócio e validações
-├── Repository/   → Gerenciamento de dados
-├── Model/        → Entidades do sistema
+├── Repository/   → Interfaces JPA (Spring Data)
+├── Model/        → Entidades do sistema (@Entity)
 └── Request/      → Objetos de requisição
 ```
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Java 24** — Linguagem principal
+- **Spring Boot 3** — Framework web
+- **Spring Data JPA** — Persistência de dados
+- **Hibernate** — ORM (mapeamento objeto-relacional)
+- **MySQL** — Banco de dados relacional
+- **Lombok** — Redução de código boilerplate
+- **Maven** — Gerenciamento de dependências
+
+---
+
+## ⚙️ Pré-requisitos
+
+- Java 17+
+- MySQL instalado e rodando
+- Maven
 
 ---
 
@@ -47,12 +70,24 @@ src/
 ```bash
 # Clone o repositório
 git clone https://github.com/EdsonEmanuelReis/api-vagas.git
+```
 
+Configure o banco de dados em `src/main/resources/application.properties`:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/api_vagas?createDatabaseIfNotExist=true
+spring.datasource.username=root
+spring.datasource.password=SUA_SENHA
+```
+
+```bash
 # Abra no IntelliJ IDEA e rode a classe TiApplication
 
 # A API estará disponível em:
 http://localhost:8080
 ```
+
+> O banco de dados e as tabelas são criados automaticamente pelo JPA na primeira execução.
 
 ---
 
@@ -98,7 +133,7 @@ http://localhost:8080
 
 ---
 
-## 📦 Exemplo de Requisição
+## 📦 Exemplos de Requisição
 
 ### Cadastrar Candidato
 ```json
@@ -130,13 +165,27 @@ PUT /candidato/atualizarCandidato
 }
 ```
 
+### Cadastrar Vaga
+```json
+POST /vaga/salvarVaga
+{
+  "id": 1,
+  "area": "Backend",
+  "tecnologia": "Java",
+  "descricao": "Vaga para desenvolvedor Java",
+  "cnpj": "12.345.678/0001-00",
+  "cepVaga": "30000-000",
+  "quantVagas": 3,
+  "idRecrutador": 1
+}
+```
+
 ---
 
 ## 🔮 Planejamento Futuro
 
 | Área | Funcionalidades |
 |------|----------------|
-| 🗄️ Banco de Dados | Integração com PostgreSQL, persistência real com JPA/Hibernate |
 | 🔐 Segurança | Autenticação JWT, controle de acesso por perfil (candidato/recrutador) |
 | 📡 API | Validações com Bean Validation, exceções globais, Swagger/OpenAPI |
 | 🧪 Testes | Testes unitários com JUnit e Mockito |
